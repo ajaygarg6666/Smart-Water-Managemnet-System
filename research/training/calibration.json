@@ -1,0 +1,10 @@
+{
+  "temperature": 2.4368271827697754,
+  "confidence_threshold": 0.6,
+  "class_to_idx": {
+    "H": 0,
+    "L": 1,
+    "M": 2,
+    "VL": 3
+  }
+}

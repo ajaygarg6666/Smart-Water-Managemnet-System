@@ -1,0 +1,13 @@
+# images (too large / licensed)
+dataset/
+raw_images/
+pilot_v0/dataset/
+# model weights / checkpoints
+*.pt
+*.onnx
+*.onnx.data
+**/_ckpt/
+**/checkpoints/
+__pycache__/
+*.pyc
+.claude/

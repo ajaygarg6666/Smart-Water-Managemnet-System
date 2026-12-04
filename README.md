@@ -288,3 +288,10 @@ If you like this project,
 # 📄 License
 
 This project is licensed under the MIT License.
+
+## Research
+
+The `research/` folder contains the plant water-need classifier research (experiments,
+training runs, metadata and reports), imported from
+[nishtha418/SWaMS-India-Plant-Water-Classifier](https://github.com/nishtha418/SWaMS-India-Plant-Water-Classifier).
+See `research/README.md` for details.

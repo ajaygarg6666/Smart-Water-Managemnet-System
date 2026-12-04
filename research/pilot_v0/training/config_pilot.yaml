@@ -1,0 +1,184 @@
+# SWaMS India — MobileNetV2 Training Configuration
+# Version: 1.0
+
+# ─────────────────────────────────────────────────────────────
+# DATASET CONFIGURATION
+# ─────────────────────────────────────────────────────────────
+dataset:
+  root: "./dataset"
+  train_dir: "./dataset/train"
+  val_dir: "./dataset/val"
+  test_dir: "./dataset/test"
+  
+  classes:
+    - VL  # Very Low water need
+    - L   # Low water need
+    - M   # Moderate water need
+    - H   # High water need
+  
+  num_classes: 4
+  
+  # Class label encoding (alphabetical by directory)
+  class_to_idx:
+    H: 0
+    L: 1
+    M: 2
+    VL: 3
+
+# ─────────────────────────────────────────────────────────────
+# MODEL CONFIGURATION
+# ─────────────────────────────────────────────────────────────
+model:
+  architecture: "MobileNetV2"
+  pretrained: true
+  pretrained_weights: "IMAGENET1K_V1"
+  input_size: [224, 224]
+  input_channels: 3
+  num_classes: 4
+  dropout_rate: 0.3
+  
+  # MobileNetV2-compatible preprocessing
+  # These are ImageNet mean/std — must match pretrained weights
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+
+# ─────────────────────────────────────────────────────────────
+# TRAINING STAGES
+# ─────────────────────────────────────────────────────────────
+training:
+  seed: 42
+  num_workers: 0
+  pin_memory: false
+  
+  # Stage 1: Head only (backbone frozen)
+  stage1:
+    epochs: 5
+    batch_size: 16
+    optimizer: "Adam"
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    freeze_backbone: true
+    scheduler: "CosineAnnealingLR"
+    scheduler_T_max: 5
+    early_stopping_patience: 3
+    early_stopping_metric: "val_balanced_accuracy"
+  
+  # Stage 2: Fine-tune upper layers (top ~30% of MobileNetV2 unfrozen)
+  stage2:
+    epochs: 5
+    batch_size: 16
+    optimizer: "Adam"
+    learning_rate: 0.0001  # much smaller LR for fine-tuning
+    weight_decay: 0.0001
+    freeze_backbone: false
+    unfreeze_from_layer: "features.14"  # MobileNetV2 layer block 14+ unfrozen
+    scheduler: "CosineAnnealingLR"
+    scheduler_T_max: 5
+    early_stopping_patience: 3
+    early_stopping_metric: "val_balanced_accuracy"
+
+# ─────────────────────────────────────────────────────────────
+# DATA AUGMENTATION
+# NOTE: Augmentation applied ONLY to training data, AFTER split.
+# Do NOT augment before duplicate detection or split.
+# ─────────────────────────────────────────────────────────────
+augmentation:
+  train:
+    random_horizontal_flip: true
+    random_vertical_flip: false  # vertical flip unnatural for plant photos
+    random_rotation_degrees: 15  # small; avoid distorting plant orientation
+    random_zoom:
+      min_scale: 0.85
+      max_scale: 1.15
+    random_crop:
+      size: 224
+      padding: 20
+    color_jitter:
+      brightness: 0.15
+      contrast: 0.15
+      saturation: 0.10
+      hue: 0.05
+    random_grayscale_prob: 0.02  # very low; plant color is informative
+  
+  val:
+    center_crop: 224
+  
+  test:
+    center_crop: 224
+
+# ─────────────────────────────────────────────────────────────
+# CLASS IMBALANCE HANDLING
+# First solve via data collection; only use weights if needed
+# ─────────────────────────────────────────────────────────────
+class_imbalance:
+  use_class_weights: false  # set to true only if data collection fails to balance
+  class_weights:
+    VL: 1.0
+    L: 1.0
+    M: 1.0
+    H: 1.0  # update if H remains underrepresented
+  weighted_sampler: false
+
+# ─────────────────────────────────────────────────────────────
+# EVALUATION CONFIGURATION
+# ─────────────────────────────────────────────────────────────
+evaluation:
+  primary_metric: "balanced_accuracy"
+  metrics:
+    - accuracy
+    - balanced_accuracy
+    - macro_precision
+    - macro_recall
+    - macro_f1
+    - per_class_precision
+    - per_class_recall
+    - per_class_f1
+    - confusion_matrix
+  
+  confidence_threshold: 0.60  # below this = UNCERTAIN prediction
+  
+  special_test_sets:
+    unseen_species_test: true   # species held out of training
+    source_held_out_test: true  # source-level held-out test
+
+# ─────────────────────────────────────────────────────────────
+# CALIBRATION
+# ─────────────────────────────────────────────────────────────
+calibration:
+  method: "temperature_scaling"  # post-hoc calibration
+  evaluate_ece: true             # Expected Calibration Error
+  evaluate_reliability: true
+  output_format: "full_probabilities"  # always return all 4 class probabilities
+
+# ─────────────────────────────────────────────────────────────
+# EXPLAINABILITY
+# ─────────────────────────────────────────────────────────────
+explainability:
+  method: "GradCAM"
+  target_layer: "features.18.0"  # last conv layer of MobileNetV2
+  save_gradcam_samples: true
+  gradcam_samples_per_class: 20
+
+# ─────────────────────────────────────────────────────────────
+# CHECKPOINTING AND LOGGING
+# ─────────────────────────────────────────────────────────────
+checkpointing:
+  save_dir: "./training/checkpoints"
+  save_best_only: true
+  monitor: "val_balanced_accuracy"
+  mode: "max"
+  filename_template: "mobilenetv2_swams_{stage}_{epoch:02d}_{val_balanced_accuracy:.4f}.pth"
+
+logging:
+  log_dir: "./training/logs"
+  use_tensorboard: true
+  log_every_n_steps: 10
+
+# ─────────────────────────────────────────────────────────────
+# OUTPUT CONFIGURATION
+# ─────────────────────────────────────────────────────────────
+output:
+  export_onnx: true
+  onnx_path: "./training/mobilenetv2_swams_india.onnx"
+  export_torchscript: true
+  torchscript_path: "./training/mobilenetv2_swams_india.pt"

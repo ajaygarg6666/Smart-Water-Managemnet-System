@@ -1,0 +1,64 @@
+=================================================================
+  SWaMS India — Data Cleaning Pipeline v2
+=================================================================
+Manifest rows: 5151
+
+-- Integrity + quality filter --
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (104882740 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (101756928 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (101082464 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (99296340 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (100225200 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (104873910 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+  passed: 5050   rejected so far: 101
+
+-- Exact duplicates (SHA-256) --
+  remaining: 5045
+
+-- Near duplicates (pHash, Hamming <= 8) --
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (104882740 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (101756928 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (101082464 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (99296340 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (100225200 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\PIL\Image.py:3452: DecompressionBombWarning: Image size (104873910 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+  near-duplicate images removed: 39   remaining: 5006
+
+Unseen-species taxa withheld: ['T-004', 'VL-010', 'X-003', 'G-002', 'S-005', 'T-003', 'C-002', 'F-003', 'T-005', 'H-002', 'H-004']
+
+-- Leakage audit --
+  groups spanning >1 split: 0
+  identical files spanning >1 split: 0
+  observations spanning >1 split: 0
+  taxa in train/val/test: 41/41/41
+  unseen taxa present in train: none
+  LEAKAGE AUDIT: PASS
+
+-- Balance report --
+class            VL    L    M    H
+split                             
+source_heldout  123  175  185  101
+test            105  156  144  119
+train           478  525  525  525
+unseen_species  254  256  236  245
+val             100  154  142  116
+  train class ratio min/max = 0.91 (target >= 0.8)
+  WARN: SOURCE DOMINANCE VL: iNaturalist 91% (GBIF-iNat duplicates excluded; mitigated by Wikimedia source-held-out test)
+  WARN: SOURCE DOMINANCE L: iNaturalist 92% (GBIF-iNat duplicates excluded; mitigated by Wikimedia source-held-out test)
+  WARN: SOURCE DOMINANCE M: iNaturalist 95% (GBIF-iNat duplicates excluded; mitigated by Wikimedia source-held-out test)
+  WARN: SOURCE DOMINANCE H: iNaturalist 96% (GBIF-iNat duplicates excluded; mitigated by Wikimedia source-held-out test)
+
+-- Export --
+  excluded images logged: 487

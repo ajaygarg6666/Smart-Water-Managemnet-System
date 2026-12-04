@@ -1,0 +1,142 @@
+Device: cpu
+
+── Loading datasets ──
+Class to index mapping: {'H': 0, 'L': 1, 'M': 2, 'VL': 3}
+Train size: 2053
+Val size:   512
+Test size:  524
+
+── Building SWaMS MobileNetV2 model ──
+Total parameters: 2,228,996
+
+═══ STAGE 1: Training classification head (backbone frozen) ═══
+Backbone frozen. Only classifier head will be trained.
+Trainable parameters (Stage 1): 5,124
+Stage 1 | Epoch 001 | Train Loss: 1.2533 | Train Acc: 0.4213 | Val Loss: 1.1187 | Val Balanced Acc: 0.5507 | Val Macro F1: 0.5490
+  → Checkpoint saved: mobilenetv2_swams_stage1_ep01_balacc0.5507.pth
+Stage 1 | Epoch 002 | Train Loss: 1.1157 | Train Acc: 0.5163 | Val Loss: 1.1449 | Val Balanced Acc: 0.5050 | Val Macro F1: 0.4774
+Stage 1 | Epoch 003 | Train Loss: 1.0414 | Train Acc: 0.5587 | Val Loss: 1.0506 | Val Balanced Acc: 0.5725 | Val Macro F1: 0.5655
+  → Checkpoint saved: mobilenetv2_swams_stage1_ep03_balacc0.5725.pth
+Stage 1 | Epoch 004 | Train Loss: 1.0087 | Train Acc: 0.5787 | Val Loss: 1.0279 | Val Balanced Acc: 0.5620 | Val Macro F1: 0.5624
+Stage 1 | Epoch 005 | Train Loss: 1.0140 | Train Acc: 0.5801 | Val Loss: 1.0217 | Val Balanced Acc: 0.5705 | Val Macro F1: 0.5726
+Stage 1 | Epoch 006 | Train Loss: 0.9935 | Train Acc: 0.5757 | Val Loss: 1.0304 | Val Balanced Acc: 0.5579 | Val Macro F1: 0.5621
+Stage 1 | Epoch 007 | Train Loss: 0.9536 | Train Acc: 0.5996 | Val Loss: 1.0144 | Val Balanced Acc: 0.5732 | Val Macro F1: 0.5725
+  → Checkpoint saved: mobilenetv2_swams_stage1_ep07_balacc0.5732.pth
+Stage 1 | Epoch 008 | Train Loss: 0.9513 | Train Acc: 0.6084 | Val Loss: 1.0100 | Val Balanced Acc: 0.5701 | Val Macro F1: 0.5732
+Stage 1 | Epoch 009 | Train Loss: 0.9455 | Train Acc: 0.6128 | Val Loss: 1.0246 | Val Balanced Acc: 0.5489 | Val Macro F1: 0.5529
+Stage 1 | Epoch 010 | Train Loss: 0.9421 | Train Acc: 0.6152 | Val Loss: 1.0243 | Val Balanced Acc: 0.5627 | Val Macro F1: 0.5668
+Stage 1 | Epoch 011 | Train Loss: 0.9312 | Train Acc: 0.6167 | Val Loss: 1.0111 | Val Balanced Acc: 0.5782 | Val Macro F1: 0.5738
+  → Checkpoint saved: mobilenetv2_swams_stage1_ep11_balacc0.5782.pth
+Stage 1 | Epoch 012 | Train Loss: 0.9304 | Train Acc: 0.6137 | Val Loss: 1.0178 | Val Balanced Acc: 0.5626 | Val Macro F1: 0.5659
+Stage 1 | Epoch 013 | Train Loss: 0.9334 | Train Acc: 0.6240 | Val Loss: 1.0076 | Val Balanced Acc: 0.5620 | Val Macro F1: 0.5630
+Stage 1 | Epoch 014 | Train Loss: 0.9152 | Train Acc: 0.6288 | Val Loss: 1.0074 | Val Balanced Acc: 0.5625 | Val Macro F1: 0.5632
+Stage 1 | Epoch 015 | Train Loss: 0.9302 | Train Acc: 0.6123 | Val Loss: 1.0057 | Val Balanced Acc: 0.5662 | Val Macro F1: 0.5673
+Stage 1: restored best weights (val val_balanced_accuracy=0.5782)
+
+═══ STAGE 2: Fine-tuning upper MobileNetV2 layers ═══
+Stage 2: 1,686,468/2,228,996 parameters trainable (75.7%)
+Stage 2 | Epoch 001 | Train Loss: 1.0652 | Train Acc: 0.5636 | Val Loss: 1.0340 | Val Balanced Acc: 0.5623 | Val Macro F1: 0.5720
+  → Checkpoint saved: mobilenetv2_swams_stage2_ep01_balacc0.5623.pth
+Stage 2 | Epoch 002 | Train Loss: 0.8753 | Train Acc: 0.6381 | Val Loss: 0.9741 | Val Balanced Acc: 0.6065 | Val Macro F1: 0.6046
+  → Checkpoint saved: mobilenetv2_swams_stage2_ep02_balacc0.6065.pth
+Stage 2 | Epoch 003 | Train Loss: 0.7615 | Train Acc: 0.6897 | Val Loss: 0.9266 | Val Balanced Acc: 0.6213 | Val Macro F1: 0.6281
+  → Checkpoint saved: mobilenetv2_swams_stage2_ep03_balacc0.6213.pth
+Stage 2 | Epoch 004 | Train Loss: 0.6705 | Train Acc: 0.7282 | Val Loss: 0.9474 | Val Balanced Acc: 0.6193 | Val Macro F1: 0.6280
+Stage 2 | Epoch 005 | Train Loss: 0.5789 | Train Acc: 0.7740 | Val Loss: 0.9960 | Val Balanced Acc: 0.6292 | Val Macro F1: 0.6372
+  → Checkpoint saved: mobilenetv2_swams_stage2_ep05_balacc0.6292.pth
+Stage 2 | Epoch 006 | Train Loss: 0.5367 | Train Acc: 0.7886 | Val Loss: 0.9597 | Val Balanced Acc: 0.6545 | Val Macro F1: 0.6632
+  → Checkpoint saved: mobilenetv2_swams_stage2_ep06_balacc0.6545.pth
+Stage 2 | Epoch 007 | Train Loss: 0.4854 | Train Acc: 0.8061 | Val Loss: 0.9283 | Val Balanced Acc: 0.6614 | Val Macro F1: 0.6695
+  → Checkpoint saved: mobilenetv2_swams_stage2_ep07_balacc0.6614.pth
+Stage 2 | Epoch 008 | Train Loss: 0.4352 | Train Acc: 0.8427 | Val Loss: 1.0013 | Val Balanced Acc: 0.6326 | Val Macro F1: 0.6440
+Stage 2 | Epoch 009 | Train Loss: 0.3996 | Train Acc: 0.8553 | Val Loss: 1.0646 | Val Balanced Acc: 0.6509 | Val Macro F1: 0.6623
+Stage 2 | Epoch 010 | Train Loss: 0.3721 | Train Acc: 0.8558 | Val Loss: 1.0245 | Val Balanced Acc: 0.6626 | Val Macro F1: 0.6686
+  → Checkpoint saved: mobilenetv2_swams_stage2_ep10_balacc0.6626.pth
+Stage 2 | Epoch 011 | Train Loss: 0.3440 | Train Acc: 0.8695 | Val Loss: 1.0481 | Val Balanced Acc: 0.6555 | Val Macro F1: 0.6610
+Stage 2 | Epoch 012 | Train Loss: 0.3095 | Train Acc: 0.8880 | Val Loss: 0.9704 | Val Balanced Acc: 0.6994 | Val Macro F1: 0.7037
+  → Checkpoint saved: mobilenetv2_swams_stage2_ep12_balacc0.6994.pth
+Stage 2 | Epoch 013 | Train Loss: 0.2661 | Train Acc: 0.9011 | Val Loss: 1.0705 | Val Balanced Acc: 0.6410 | Val Macro F1: 0.6495
+Stage 2 | Epoch 014 | Train Loss: 0.2743 | Train Acc: 0.9001 | Val Loss: 1.0737 | Val Balanced Acc: 0.6736 | Val Macro F1: 0.6773
+Stage 2 | Epoch 015 | Train Loss: 0.2356 | Train Acc: 0.9109 | Val Loss: 1.0741 | Val Balanced Acc: 0.6723 | Val Macro F1: 0.6806
+Stage 2 | Epoch 016 | Train Loss: 0.2206 | Train Acc: 0.9284 | Val Loss: 1.0478 | Val Balanced Acc: 0.6794 | Val Macro F1: 0.6863
+Stage 2 | Epoch 017 | Train Loss: 0.2142 | Train Acc: 0.9191 | Val Loss: 1.0869 | Val Balanced Acc: 0.6862 | Val Macro F1: 0.6924
+Stage 2 | Epoch 018 | Train Loss: 0.2096 | Train Acc: 0.9260 | Val Loss: 1.0202 | Val Balanced Acc: 0.7100 | Val Macro F1: 0.7146
+  → Checkpoint saved: mobilenetv2_swams_stage2_ep18_balacc0.7100.pth
+Stage 2 | Epoch 019 | Train Loss: 0.1993 | Train Acc: 0.9274 | Val Loss: 1.0446 | Val Balanced Acc: 0.6953 | Val Macro F1: 0.6994
+Stage 2 | Epoch 020 | Train Loss: 0.1792 | Train Acc: 0.9352 | Val Loss: 1.0859 | Val Balanced Acc: 0.7016 | Val Macro F1: 0.7091
+Stage 2 | Epoch 021 | Train Loss: 0.1642 | Train Acc: 0.9484 | Val Loss: 1.0631 | Val Balanced Acc: 0.6858 | Val Macro F1: 0.6945
+Stage 2 | Epoch 022 | Train Loss: 0.1645 | Train Acc: 0.9454 | Val Loss: 1.0589 | Val Balanced Acc: 0.6937 | Val Macro F1: 0.7014
+Stage 2 | Epoch 023 | Train Loss: 0.1642 | Train Acc: 0.9430 | Val Loss: 1.0487 | Val Balanced Acc: 0.6993 | Val Macro F1: 0.7064
+Stage 2 | Epoch 024 | Train Loss: 0.1359 | Train Acc: 0.9566 | Val Loss: 1.0727 | Val Balanced Acc: 0.7015 | Val Macro F1: 0.7108
+Stage 2 | Epoch 025 | Train Loss: 0.1480 | Train Acc: 0.9493 | Val Loss: 1.0569 | Val Balanced Acc: 0.7089 | Val Macro F1: 0.7114
+Early stopping at epoch 25.
+Stage 2: restored best weights (val val_balanced_accuracy=0.7100)
+
+═══ FINAL TEST SET EVALUATION ═══
+
+============================================================
+SWaMS India MobileNetV2 — Final Test Results
+============================================================
+Accuracy:          0.7538
+Balanced Accuracy: 0.7538
+Macro Precision:   0.7533
+Macro Recall:      0.7538
+Macro F1:          0.7533
+
+Per-Class Results:
+Class     Precision     Recall         F1
+──────────────────────────────────────────
+H            0.7680     0.8067     0.7869
+L            0.7643     0.7692     0.7668
+M            0.7357     0.7153     0.7254
+VL           0.7451     0.7238     0.7343
+
+Confusion Matrix (rows=actual, cols=predicted):
+           H       L       M      VL
+   H      96       6      11       6
+   L       9     120      14      13
+   M      16      18     103       7
+  VL       4      13      12      76
+
+Test results saved: training\logs\test_results_20261017_030503.json
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\torch\jit\_trace.py:1006: FutureWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\torch\jit\_trace.py:1145: FutureWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+TorchScript saved: ./training/mobilenetv2_swams_india.pt
+C:\Users\Nishtha Goyal\OneDrive\Desktop\sem_6\capstone project\SWaMS_India_Trained_Package\training\train_mobilenetv2.py:704: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1017 03:05:07.903000 15820 torch\onnx\_internal\exporter\_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 13 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `SWaMSMobileNetV2([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `SWaMSMobileNetV2([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 13).
+Failed to convert the model to the target version 13 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\onnxscript\version_converter\__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\onnxscript\version_converter\_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\onnxscript\version_converter\__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Nishtha Goyal\AppData\Roaming\Python\Python313\site-packages\onnx\version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: D:\a\onnx\onnx\onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+ONNX model saved: ./training/mobilenetv2_swams_india.onnx
+
+── Training complete ──
+IMPORTANT: Model output = VL/L/M/H qualitative water-need class.
+This is NOT irrigation volume. NOT ETo. NOT ETc.
+Combine with sensor data and FAO-56 ET in SWaMS irrigation controller.

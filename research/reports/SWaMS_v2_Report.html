@@ -1,0 +1,93 @@
+<title>SWaMS Water-Need Model v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single readable column, results first, mechanism second, limits last */
+:root{--bg:#f6f8fb;--fg:#1c2530;--mut:#5b6674;--card:#ffffff;--line:#d9e0ea;--acc:#1f5fa8;--acc2:#b9c7d9;--old:#98a1ad;--warn:#a85a00;--warnbg:#fff3e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171e;--fg:#e4e9f0;--mut:#9aa6b5;--card:#1a212b;--line:#2c3644;--acc:#6aa4e6;--acc2:#3a5273;--old:#6b7482;--warn:#f0b35c;--warnbg:#2c2314;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12171e;--fg:#e4e9f0;--mut:#9aa6b5;--card:#1a212b;--line:#2c3644;--acc:#6aa4e6;--acc2:#3a5273;--old:#6b7482;--warn:#f0b35c;--warnbg:#2c2314;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 Inter,system-ui,sans-serif;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:780px;margin:0 auto}
+h1,h2,h4{font-family:"Space Grotesk",Inter,sans-serif;text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(26px,5vw,36px);margin:0 0 6px;color:var(--acc)}
+h2{font-size:21px;margin:40px 0 10px} h4{font-size:14px;margin:18px 0 6px}
+.sub{color:var(--mut);margin:0 0 20px;font-size:16px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.grp .row{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;margin:4px 0;font-size:13px}
+.track{background:var(--line);height:14px;border-radius:3px;overflow:hidden;display:block}
+.fill{display:block;height:100%} .b-old{background:var(--old)} .b-mid{background:var(--acc2)} .b-new{background:var(--acc)}
+.val{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left} th{color:var(--mut);font-weight:500}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow span{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:7px 10px;font-size:13px;text-align:center}
+.flow span.key{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600} .flow i{color:var(--mut);font-style:normal}
+.cms{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.cm{width:auto} .cm th,.cm td{border:0;text-align:center;padding:6px 9px}
+.cm td{background:color-mix(in srgb,var(--acc) calc(var(--a)*100%),var(--card));border-radius:3px} .cm td.hi{color:#fff}
+.note{background:var(--warnbg);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px} pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto}
+ul{padding-left:20px} li{margin:5px 0} .src{color:var(--mut);font-size:12.5px}
+@media (max-width:480px){.grp .row{grid-template-columns:1fr 48px} .grp .lab{grid-column:1/-1} .grp .track{grid-column:1}}
+</style>
+<main>
+<h1>SWaMS India: plant water-need model v2</h1>
+<p class="sub">How the new classifier works, what it achieves, and where it fails. Written for the project team.</p>
+
+<div class="lead">The old MobileNetV2 is replaced by a frozen <b>DINOv2-base</b> image model with a small <b>logistic-regression</b> classifier on top.
+Accuracy on seen species rose from 0.754 to <b>0.929</b>, on a new photo source from 0.558 to <b>0.816</b>, and on never-seen species from 0.498 to <b>0.646</b>.
+The last number is better but still weak.</div>
+
+<h2>Results</h2>
+<p class="src">Balanced accuracy (mean recall over VL, L, M, H). Higher is better.</p>
+<div class="grp"><h4>Test (seen species)</h4><div class="row"><span class="lab">MobileNetV2 (old)</span><span class="track"><span class="fill b-old" style="width:75.4%"></span></span><span class="val">0.754</span></div><div class="row"><span class="lab">DINOv2-small</span><span class="track"><span class="fill b-mid" style="width:86.3%"></span></span><span class="val">0.863</span></div><div class="row"><span class="lab">DINOv2-base (final)</span><span class="track"><span class="fill b-new" style="width:92.9%"></span></span><span class="val">0.929</span></div></div><div class="grp"><h4>Unseen species</h4><div class="row"><span class="lab">MobileNetV2 (old)</span><span class="track"><span class="fill b-old" style="width:49.8%"></span></span><span class="val">0.498</span></div><div class="row"><span class="lab">DINOv2-small</span><span class="track"><span class="fill b-mid" style="width:59.1%"></span></span><span class="val">0.591</span></div><div class="row"><span class="lab">DINOv2-base (final)</span><span class="track"><span class="fill b-new" style="width:64.6%"></span></span><span class="val">0.646</span></div></div><div class="grp"><h4>Source-held-out (Wikimedia)</h4><div class="row"><span class="lab">MobileNetV2 (old)</span><span class="track"><span class="fill b-old" style="width:55.8%"></span></span><span class="val">0.558</span></div><div class="row"><span class="lab">DINOv2-small</span><span class="track"><span class="fill b-mid" style="width:74.8%"></span></span><span class="val">0.748</span></div><div class="row"><span class="lab">DINOv2-base (final)</span><span class="track"><span class="fill b-new" style="width:81.6%"></span></span><span class="val">0.816</span></div></div>
+<div class="note"><b>Generalisation gates are still missed.</b> Unseen-species gap: 28 points (limit 20). Source-held-out gap: 11 points (limit 10).
+The gaps did not shrink because accuracy on seen species rose as fast as accuracy on unseen species.</div>
+
+<h2>How it works</h2>
+<p>A photo cannot show water need directly. The model learns it indirectly, because plants in the same water class tend to look alike.
+Only the classifier at the end is trained.</p>
+<div class="flow"><span>Plant photo</span><i>→</i><span>Resize 224 px, centre crop</span><i>→</i><span class="key">DINOv2-base (frozen, 86M)</span><i>→</i><span>1,536 numbers, mirror-averaged</span><i>→</i><span class="key">Logistic regression</span><i>→</i><span>Temperature scaling</span><i>→</i><span>VL / L / M / H or UNCERTAIN</span></div>
+<ul>
+<li><b>Feature extractor.</b> DINOv2 (Meta) was pretrained on about 142 million images. It turns a photo into 1,536 numbers. We never change it.</li>
+<li><b>Classifier head.</b> Turns those numbers into four class scores. It trains in seconds on a CPU. Its strength (C = 10) was picked with leave-species-out cross-validation, so the model is always tested on species it was not trained on.</li>
+<li><b>Calibration.</b> Scores are divided by a temperature of 0.71, fitted on the validation set. If the top probability is below 0.60 the app should answer UNCERTAIN.</li>
+<li><b>Why not fine-tune MobileNetV2?</b> With about 2,000 images from 41 species it memorised species (95% training accuracy, 70% validation). A frozen model has little to memorise and trains in minutes.</li></ul>
+
+<h2>Data and protocol</h2>
+<div class="scroll"><table><tr><th>Set</th><th>Images</th><th>Meaning</th></tr>
+<tr><td>train</td><td>2,053</td><td>41 species; fits the classifier</td></tr><tr><td>val</td><td>512</td><td>Same species; temperature and model choice</td></tr>
+<tr><td>test</td><td>524</td><td>Same species, different observers</td></tr><tr><td>unseen_species</td><td>991</td><td>11 species never seen in training</td></tr>
+<tr><td>source_heldout</td><td>584</td><td>Wikimedia photos, a source never used in training</td></tr></table></div>
+<p>Splits are leak-free at observer and species-group level. Model choice used only validation and cross-validation on train; the unseen and source sets were scored afterwards.
+DINOv2-small, CLIP ViT-B/32, DINOv2-base and combinations were compared, and DINOv2-base scored best.</p>
+
+<h2>Detailed results</h2>
+<div class="scroll"><table><tr><th>Set</th><th>Images</th><th>Bal. acc</th><th>Macro-F1</th><th>ECE</th><th>Answered at 0.60+</th><th>Acc. on answered</th></tr><tr><td>Validation</td><td>512</td><td>0.930</td><td>0.930</td><td>0.018</td><td>95%</td><td>0.949</td></tr><tr><td>Test</td><td>524</td><td>0.929</td><td>0.929</td><td>0.013</td><td>95%</td><td>0.953</td></tr><tr><td>Unseen species</td><td>991</td><td>0.646</td><td>0.641</td><td>0.226</td><td>90%</td><td>0.657</td></tr><tr><td>Source-held-out</td><td>584</td><td>0.816</td><td>0.809</td><td>0.092</td><td>91%</td><td>0.845</td></tr></table></div>
+<p class="src">ECE: expected calibration error (lower is better). Answered: share of photos where the model is at least 60% confident.</p>
+<h4>Confusion matrices (rows: true class, columns: predicted)</h4>
+<div class="cms"><div><b style="font-size:13px">Test (seen species)</b><table class="cm"><tr><th></th><th>VL</th><th>L</th><th>M</th><th>H</th></tr><tr><th>VL</th><td style="--a:0.93" class="hi">93%</td><td style="--a:0.05" class="">5%</td><td style="--a:0.02" class="">2%</td><td style="--a:0.00" class="">0%</td></tr><tr><th>L</th><td style="--a:0.04" class="">4%</td><td style="--a:0.93" class="hi">93%</td><td style="--a:0.03" class="">3%</td><td style="--a:0.00" class="">0%</td></tr><tr><th>M</th><td style="--a:0.01" class="">1%</td><td style="--a:0.06" class="">6%</td><td style="--a:0.90" class="hi">90%</td><td style="--a:0.03" class="">3%</td></tr><tr><th>H</th><td style="--a:0.00" class="">0%</td><td style="--a:0.01" class="">1%</td><td style="--a:0.04" class="">4%</td><td style="--a:0.95" class="hi">95%</td></tr></table></div><div><b style="font-size:13px">Unseen species</b><table class="cm"><tr><th></th><th>VL</th><th>L</th><th>M</th><th>H</th></tr><tr><th>VL</th><td style="--a:0.82" class="hi">82%</td><td style="--a:0.14" class="">14%</td><td style="--a:0.04" class="">4%</td><td style="--a:0.00" class="">0%</td></tr><tr><th>L</th><td style="--a:0.04" class="">4%</td><td style="--a:0.44" class="">44%</td><td style="--a:0.42" class="">42%</td><td style="--a:0.10" class="">10%</td></tr><tr><th>M</th><td style="--a:0.07" class="">7%</td><td style="--a:0.49" class="">49%</td><td style="--a:0.36" class="">36%</td><td style="--a:0.08" class="">8%</td></tr><tr><th>H</th><td style="--a:0.00" class="">0%</td><td style="--a:0.01" class="">1%</td><td style="--a:0.02" class="">2%</td><td style="--a:0.96" class="hi">96%</td></tr></table></div><div><b style="font-size:13px">Source-held-out (Wikimedia)</b><table class="cm"><tr><th></th><th>VL</th><th>L</th><th>M</th><th>H</th></tr><tr><th>VL</th><td style="--a:0.76" class="hi">76%</td><td style="--a:0.20" class="">20%</td><td style="--a:0.03" class="">3%</td><td style="--a:0.01" class="">1%</td></tr><tr><th>L</th><td style="--a:0.06" class="">6%</td><td style="--a:0.73" class="hi">73%</td><td style="--a:0.17" class="">17%</td><td style="--a:0.04" class="">4%</td></tr><tr><th>M</th><td style="--a:0.03" class="">3%</td><td style="--a:0.13" class="">13%</td><td style="--a:0.78" class="hi">78%</td><td style="--a:0.05" class="">5%</td></tr><tr><th>H</th><td style="--a:0.00" class="">0%</td><td style="--a:0.01" class="">1%</td><td style="--a:0.00" class="">0%</td><td style="--a:0.99" class="hi">99%</td></tr></table></div></div>
+<h4>Recall per class</h4>
+<div class="scroll"><table><tr><th>Set</th><th>VL</th><th>L</th><th>M</th><th>H</th></tr><tr><td>Test</td><td>0.93</td><td>0.93</td><td>0.90</td><td>0.95</td></tr><tr><td>Unseen species</td><td>0.82</td><td>0.44</td><td>0.36</td><td>0.96</td></tr><tr><td>Source-held-out</td><td>0.76</td><td>0.73</td><td>0.78</td><td>0.99</td></tr></table></div>
+<ul>
+<li><b>Seen species:</b> strong and well calibrated (ECE 0.013). Errors are mostly between neighbouring classes.</li>
+<li><b>New photo source:</b> accuracy drops 11 points; again mostly neighbouring classes.</li>
+<li><b>Unseen species:</b> VL and H are recognised well (recall 0.82 and 0.96). L and M are mostly confused with each other (recall 0.44 and 0.36).
+The model is overconfident here (ECE 0.23), so a high confidence on an unfamiliar plant should not be trusted.</li></ul>
+
+<h2>Limitations</h2>
+<ul>
+<li><b>Unseen species is the weak spot.</b> Only 41 species are in training. More species per class is the biggest lever. Species-balanced weights, PCA and SVM did not help.</li>
+<li><b>Data bias.</b> About 44% of images are not from India, iNaturalist supplies 91 to 96%, and flowers are over-represented.</li>
+<li><b>Qualitative output.</b> The class is a prior for the irrigation logic, not litres per day.</li>
+<li><b>Size.</b> About 86M parameters (~330 MB), roughly 25 times MobileNetV2. It runs on the phone or a server. The ESP32 cannot run it and receives only the class and confidence.</li>
+<li><b>Not done yet.</b> Mobile export (ONNX or TFLite) and on-phone speed tests. DINOv2-small (22M parameters, 0.59 on unseen species) is the lighter fallback.</li></ul>
+
+<h2>Run it</h2>
+<pre>pip install torch transformers pillow numpy
+python training_v2/predict.py photo.jpg</pre>
+<p>The output is JSON with the class, all four probabilities and UNCERTAIN below 0.60 confidence. A check on 48 test photos gave 0.92 top-class accuracy, in line with the 0.93 full-test result.
+Re-run steps and a file map are in <code>training_v2/README_v2.md</code>; cached features are included, so retraining the classifier takes about a minute.</p>
+<p><b>Next steps:</b> add species and a second independent image source; export and time the model on the target phone; retrain on train + val for deployment (the unseen score then no longer applies); add a human-verified photo sample; show probabilities in the app.</p>
+</main>

@@ -1,0 +1,55 @@
+{
+  "unseen_taxa": [
+    "T-004",
+    "VL-010",
+    "X-003",
+    "G-002",
+    "S-005",
+    "T-003",
+    "C-002",
+    "F-003",
+    "T-005",
+    "H-002",
+    "H-004"
+  ],
+  "train_class_ratio": 0.9104761904761904,
+  "warnings": [
+    "SOURCE DOMINANCE VL: iNaturalist 91% (GBIF-iNat duplicates excluded; mitigated by Wikimedia source-held-out test)",
+    "SOURCE DOMINANCE L: iNaturalist 92% (GBIF-iNat duplicates excluded; mitigated by Wikimedia source-held-out test)",
+    "SOURCE DOMINANCE M: iNaturalist 95% (GBIF-iNat duplicates excluded; mitigated by Wikimedia source-held-out test)",
+    "SOURCE DOMINANCE H: iNaturalist 96% (GBIF-iNat duplicates excluded; mitigated by Wikimedia source-held-out test)"
+  ],
+  "leakage_audit_pass": true,
+  "counts": {
+    "source_heldout": {
+      "VL": 123,
+      "L": 175,
+      "M": 185,
+      "H": 101
+    },
+    "test": {
+      "VL": 105,
+      "L": 156,
+      "M": 144,
+      "H": 119
+    },
+    "train": {
+      "VL": 478,
+      "L": 525,
+      "M": 525,
+      "H": 525
+    },
+    "unseen_species": {
+      "VL": 254,
+      "L": 256,
+      "M": 236,
+      "H": 245
+    },
+    "val": {
+      "VL": 100,
+      "L": 154,
+      "M": 142,
+      "H": 116
+    }
+  }
+}
